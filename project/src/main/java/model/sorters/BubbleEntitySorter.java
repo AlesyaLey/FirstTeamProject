@@ -21,6 +21,8 @@ public class BubbleEntitySorter extends EntitySorter {
     @Override
     public EntityCollection sortEntities(EntityCollection entities) {
 
+        logger.log(Level.INFO, "Начало сортировки");
+
         List<Entity> list = entities.getEntityList();
         int n = list.size();
         boolean swapped;
@@ -42,13 +44,8 @@ public class BubbleEntitySorter extends EntitySorter {
             }
         }
 
-        log(Level.INFO, "Отсортировано");
+        logger.log(Level.INFO, "Конец сортировки");
         return entities;
     }
 
-    private void log(Level level, String message) {
-        if (logger != null) {
-            logger.log(level, message);
-        }
-    }
 }

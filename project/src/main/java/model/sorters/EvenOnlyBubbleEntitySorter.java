@@ -25,6 +25,8 @@ public class EvenOnlyBubbleEntitySorter extends EntitySorter {
     @Override
     public EntityCollection sortEntities(EntityCollection entities) {
 
+        logger.log(Level.INFO, "Начало альтернативной сортировки");
+
         List<Entity> list = entities.getEntityList();
         int n = list.size();
         int[] evenIndices = new int[n];
@@ -61,7 +63,7 @@ public class EvenOnlyBubbleEntitySorter extends EntitySorter {
             }
         }
 
-        log(Level.INFO, "Отсортировано (только чётные значения)");
+        logger.log(Level.INFO, "Конец альтернативной сортировки");
         return entities;
     }
 
@@ -76,11 +78,5 @@ public class EvenOnlyBubbleEntitySorter extends EntitySorter {
             return OptionalInt.of(user.getAge());
         }
         return OptionalInt.empty();
-    }
-
-    private void log(Level level, String message) {
-        if (logger != null) {
-            logger.log(level, message);
-        }
     }
 }
