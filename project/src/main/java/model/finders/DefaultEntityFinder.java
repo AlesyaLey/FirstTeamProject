@@ -34,13 +34,10 @@ public class DefaultEntityFinder implements EntityFinder {
     @Override
     public int findEntity(EntityCollection collection, Entity target) {
 
+        logger.log(Level.INFO, "Начат поиск вхождений");
+
         List<Entity> list = collection.getEntityList();
         int size = list.size();
-
-        if (size == 0 || target == null) {
-            System.out.println("Количество вхождений элемента: 0");
-            return 0;
-        }
 
         int actualThreads = Math.min(threadCount, size);
         ExecutorService executor = Executors.newFixedThreadPool(actualThreads);
@@ -51,6 +48,7 @@ public class DefaultEntityFinder implements EntityFinder {
             int start = i;
             int end = Math.min(i + chunkSize, size);
             tasks.add(() -> countInRange(list, target, start, end));
+            logger.log(Level.INFO, "Инициализирован поток для поиска среди элементов от %d до %d".formatted(start, end));
         }
 
         int totalMatches = 0;
@@ -68,7 +66,7 @@ public class DefaultEntityFinder implements EntityFinder {
             executor.shutdown();
         }
 
-        System.out.println("Количество вхождений элемента: " + totalMatches);
+        logger.log(Level.INFO, "Количество вхождений элемента: " + totalMatches);
         return totalMatches;
     }
 
